@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — Склад материалов</title>
+<link rel="stylesheet" href="{% static 'warehouse/vendor/tabler.min.css' %}">
+<link rel="stylesheet" href="{% static 'warehouse/site.css' %}"></head>
+<body class="login-page"><main class="card login-card"><div class="card-body p-4 p-md-5">
+<div class="brand-mark mb-3">СМ</div><h1>Склад материалов</h1><p class="text-secondary">Вход в систему выдачи и резервирования</p>
+{% if form.errors %}<div class="alert alert-danger" role="alert">Неверное имя пользователя или пароль.</div>{% endif %}
+<form method="post">{% csrf_token %}
+  <div class="mb-3"><label class="form-label" for="id_username">Имя пользователя</label>
+  <input class="form-control" id="id_username" name="username" autocomplete="username" required autofocus></div>
+  <div class="mb-3"><label class="form-label" for="id_password">Пароль</label>
+  <input class="form-control" id="id_password" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="btn btn-primary w-100" type="submit">Войти</button>
+  <input type="hidden" name="next" value="{{ next }}">
+</form>
+</div></main></body></html>

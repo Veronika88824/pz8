@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Склад материалов — заявки</title>
+<link rel="stylesheet" href="{% static 'warehouse/vendor/tabler.min.css' %}">
+<link rel="stylesheet" href="{% static 'warehouse/site.css' %}">
+<script defer src="{% static 'warehouse/app.js' %}"></script></head>
+<body>
+<header class="topbar"><div class="container-xl header-inner">
+ <a class="brand" href="/"><span class="brand-mark">СМ</span><span>Склад материалов<span class="brand-sub">Учёт и выдача</span></span></a>
+ <div class="user-area"><span class="avatar rounded bg-blue-lt">{{ request.user.username|slice:":1"|upper }}</span><div><strong>{{ request.user.username }}</strong><div class="text-secondary small">Пользователь</div></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary" type="submit">Выйти</button></form></div>
+</div></header>
+<main class="container-xl py-4">
+<div class="hero"><div><div class="text-secondary mb-1">Управление запасами</div><h1 class="page-title">Мои заявки на выдачу</h1></div><button id="new" class="btn btn-primary" type="button">+ Новая заявка</button></div>
+<div id="alert" class="alert d-none my-3" role="status" aria-live="polite"></div>
+<section class="mb-4"><div class="section-title"><h2>Свободные остатки</h2><button class="btn btn-sm btn-outline-secondary" id="refresh" type="button">Обновить</button></div>
+<div id="inventory" class="inventory-grid" aria-live="polite"><div class="text-secondary">Загрузка остатков…</div></div></section>
+<div class="dashboard-grid">
+<section class="card order-card"><div class="card-header justify-content-between"><h2 class="card-title">Журнал заявок</h2><span id="order-count" class="text-secondary small"></span></div>
+<div class="card-body filter-row">
+<div><label for="status-filter" class="form-label">Статус</label><select class="form-select" id="status-filter">
+<option value="">Все статусы</option><option value="draft">Черновик</option><option value="reserved">Зарезервировано</option><option value="issued">Выдано</option><option value="cancelled">Отменено</option></select></div>
+<div><label for="category-filter" class="form-label">Категория материала</label><select class="form-select" id="category-filter">
+<option value="">Все категории</option><option value="office">Канцелярия</option><option value="lab">Лаборатория</option><option value="pack">Упаковка</option></select></div>
+<button type="button" class="btn btn-outline-secondary" id="reset-filters">Сбросить</button>
+</div>
+<div class="table-responsive"><table class="table table-vcenter card-table table-hover"><thead><tr><th>№ / Материал</th><th>Кол-во</th><th>Статус</th><th></th></tr></thead><tbody id="orders"></tbody></table></div>
+<div id="empty" class="text-center text-secondary p-4 d-none">Заявок по выбранным условиям нет.</div></section>
+<aside id="detail" class="card detail-card"><div class="card-body text-secondary">Выберите заявку в журнале, чтобы просмотреть её данные и историю.</div></aside>
+</div>
+<footer class="text-secondary small mt-4">Склад материалов · REST API · Django</footer>
+</main>
+<dialog id="order-dialog" aria-labelledby="dialog-title">
+<form id="order-form" class="card"><div class="card-header"><h2 class="card-title" id="dialog-title">Новая заявка</h2><button type="button" class="btn-close ms-auto" id="close-dialog" aria-label="Закрыть"></button></div>
+<div class="card-body"><div class="alert alert-danger d-none" id="form-error" role="alert"></div>
+<label class="form-label" for="material">Материал</label><select class="form-select mb-3" id="material" required></select>
+<label class="form-label" for="quantity">Количество, ед.</label><input class="form-control mb-3" type="number" id="quantity" min="1" max="1000000" step="1" required>
+<label class="form-label" for="purpose">Назначение</label><textarea class="form-control" id="purpose" maxlength="250" rows="3" required></textarea></div>
+<div class="card-footer d-flex justify-content-end gap-2"><button type="button" class="btn btn-outline-secondary" id="cancel-form">Отмена</button><button type="submit" class="btn btn-primary" id="save-form">Сохранить</button></div></form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><div class="card"><div class="card-header"><h2 id="delete-title" class="card-title">Удалить заявку?</h2></div><div class="card-body"><p id="delete-text"></p><p class="text-secondary mb-0">Это действие нельзя отменить.</p></div><div class="card-footer d-flex justify-content-end gap-2"><button class="btn btn-outline-secondary" id="cancel-delete" type="button">Отмена</button><button class="btn btn-danger" id="confirm-delete" type="button">Удалить</button></div></div></dialog>
+</body></html>

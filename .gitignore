@@ -1,0 +1,14 @@
+.venv/
+.idea/
+.env
+.env.*
+!.env.example
+.local_secret
+db.sqlite3
+db.sqlite3-*
+staticfiles/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+.local_credentials

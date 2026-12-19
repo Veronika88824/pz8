@@ -1,0 +1,32 @@
+databases:
+  - name: pz8-spo-db
+    plan: free
+    region: frankfurt
+    databaseName: warehouse
+    user: warehouse
+    ipAllowList: []
+
+services:
+  - type: web
+    name: pz8-spo-app
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --no-control-socket --access-logfile - --error-logfile -
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pz8-spo-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: PZ8_STUDENT_PASSWORD
+        generateValue: true
+      - key: PZ8_REVIEWER_PASSWORD
+        generateValue: true
